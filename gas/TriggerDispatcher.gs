@@ -102,12 +102,12 @@ function runAichi() {
 
 function runTechMonetize() {
   const channelId = PropertiesService.getScriptProperties().getProperty("TECH_CHANNEL_ID") || "";
-  dispatchRegionNews("JP-100-0000", channelId, "tech_monetize");
+  dispatchRegionNews("AU-SA", channelId, "tech_monetize");
 }
 
 function runDinnerRecipe() {
   const channelId = PropertiesService.getScriptProperties().getProperty("RECIPE_CHANNEL_ID") || "";
-  dispatchRegionNews("JP-515-0000", channelId, "dinner_recipe");
+  dispatchRegionNews("AU-SA", channelId, "dinner_recipe");
 }
 
 // ============================================================================
