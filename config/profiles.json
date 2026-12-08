@@ -1,0 +1,379 @@
+{
+  "default_region": "AU-SA",
+  "regions": {
+    "AU-SA": {
+      "display_name": "Adelaide (SA, Australia)",
+      "timezone": "Australia/Adelaide",
+      "language": "ja",
+      "units": {
+        "temp": "celsius",
+        "wind": "kmh",
+        "currency": "AUD"
+      },
+      "coords": {
+        "lat": -34.9285,
+        "lon": 138.6007
+      },
+      "adapters": {
+        "weather": {
+          "type": "open_meteo",
+          "alert_rss": "http://www.bom.gov.au/fwo/IDZ00059.warnings_sa.xml"
+        },
+        "traffic": {
+          "type": "au_sa_traffic",
+          "endpoint": "https://data.sa.gov.au/data/api/3/action/package_search?q=traffic+incidents",
+          "fallback_url": "https://traffic.sa.gov.au",
+          "priority_roads": [
+            "South Rd",
+            "Port Wakefield Rd",
+            "North-South Motorway",
+            "South Eastern Fwy",
+            "Main North Rd"
+          ]
+        },
+        "infrastructure": {
+          "type": "osm_overpass",
+          "radius_meters": 15000,
+          "fuel_reference": "SA Fuel Pricing Scheme (CBS Registered Apps)"
+        },
+        "news_recall": {
+          "type": "rss_keyword_filter",
+          "feeds": [
+            "https://www.productsafety.gov.au/rss.xml",
+            "https://dit.sa.gov.au/news/rss"
+          ],
+          "keywords": [
+            "vehicle",
+            "car",
+            "truck",
+            "tyre",
+            "road",
+            "fine",
+            "licence",
+            "heavy vehicle"
+          ]
+        }
+      }
+    },
+    "AU-NSW": {
+      "display_name": "Sydney (NSW, Australia)",
+      "timezone": "Australia/Sydney",
+      "language": "ja",
+      "units": {
+        "temp": "celsius",
+        "wind": "kmh",
+        "currency": "AUD"
+      },
+      "coords": {
+        "lat": -33.8688,
+        "lon": 151.2093
+      },
+      "adapters": {
+        "weather": {
+          "type": "open_meteo",
+          "alert_rss": "http://www.bom.gov.au/fwo/IDZ00054.warnings_nsw.xml"
+        },
+        "traffic": {
+          "type": "au_nsw_livetraffic",
+          "endpoint": "https://api.transport.nsw.gov.au/v1/live/hazards/incident/open",
+          "fallback_url": "https://www.livetraffic.com",
+          "priority_roads": [
+            "M1",
+            "M4",
+            "M5",
+            "M7",
+            "Sydney Harbour Bridge",
+            "Parramatta Rd"
+          ]
+        },
+        "infrastructure": {
+          "type": "osm_overpass",
+          "radius_meters": 15000,
+          "fuel_reference": "NSW FuelCheck Open Data"
+        },
+        "news_recall": {
+          "type": "rss_keyword_filter",
+          "feeds": [
+            "https://www.productsafety.gov.au/rss.xml"
+          ],
+          "keywords": [
+            "vehicle",
+            "car",
+            "truck",
+            "tyre",
+            "road",
+            "fine",
+            "licence"
+          ]
+        }
+      }
+    },
+    "AU-VIC": {
+      "display_name": "Melbourne (VIC, Australia)",
+      "timezone": "Australia/Melbourne",
+      "language": "ja",
+      "units": {
+        "temp": "celsius",
+        "wind": "kmh",
+        "currency": "AUD"
+      },
+      "coords": {
+        "lat": -37.8136,
+        "lon": 144.9631
+      },
+      "adapters": {
+        "weather": {
+          "type": "open_meteo",
+          "alert_rss": "http://www.bom.gov.au/fwo/IDZ00058.warnings_vic.xml"
+        },
+        "traffic": {
+          "type": "au_vic_traffic",
+          "endpoint": "https://transport.vic.gov.au",
+          "fallback_url": "https://traffic.transport.vic.gov.au",
+          "priority_roads": [
+            "West Gate Fwy",
+            "Monash Fwy",
+            "M80 Ring Rd",
+            "Eastern Fwy",
+            "Princes Fwy"
+          ]
+        },
+        "infrastructure": {
+          "type": "osm_overpass",
+          "radius_meters": 15000,
+          "fuel_reference": "Servo Saver VIC"
+        },
+        "news_recall": {
+          "type": "rss_keyword_filter",
+          "feeds": [
+            "https://www.productsafety.gov.au/rss.xml"
+          ],
+          "keywords": [
+            "vehicle",
+            "car",
+            "truck",
+            "tyre",
+            "road",
+            "fine",
+            "licence"
+          ]
+        }
+      }
+    },
+    "JP-13": {
+      "display_name": "Tokyo (Japan)",
+      "timezone": "Asia/Tokyo",
+      "language": "ja",
+      "units": {
+        "temp": "celsius",
+        "wind": "ms",
+        "currency": "JPY"
+      },
+      "coords": {
+        "lat": 35.6812,
+        "lon": 139.7671
+      },
+      "adapters": {
+        "weather": {
+          "type": "open_meteo",
+          "alert_rss": "https://www.data.jma.go.jp/developer/xml/feed/extra.xml"
+        },
+        "traffic": {
+          "type": "generic_rss",
+          "endpoint": "",
+          "fallback_url": "https://www.jartic.or.jp",
+          "priority_roads": [
+            "首都高速",
+            "東名高速",
+            "環状七号線",
+            "環状八号線"
+          ]
+        },
+        "infrastructure": {
+          "type": "osm_overpass",
+          "radius_meters": 10000,
+          "fuel_reference": "OpenStreetMap 24h Fuel & Rest Areas"
+        },
+        "news_recall": {
+          "type": "rss_keyword_filter",
+          "feeds": [
+            "https://www.mlit.go.jp/report/press/rss/press.xml"
+          ],
+          "keywords": [
+            "リコール",
+            "道路交通法",
+            "通行止め",
+            "大型車",
+            "タイヤ"
+          ]
+        }
+      }
+    },
+    "JP-100-0000": {
+      "display_name": "日本全域 (Japan Nationwide)",
+      "timezone": "Asia/Tokyo",
+      "language": "ja",
+      "units": {
+        "temp": "celsius",
+        "wind": "ms",
+        "currency": "JPY"
+      },
+      "coords": {
+        "lat": 35.6812,
+        "lon": 139.7671
+      },
+      "adapters": {
+        "weather": {
+          "type": "open_meteo",
+          "alert_rss": "https://www.data.jma.go.jp/developer/xml/feed/extra.xml"
+        },
+        "traffic": {
+          "type": "generic_rss",
+          "endpoint": "",
+          "fallback_url": "https://www.jartic.or.jp/",
+          "priority_roads": [
+            "東名高速",
+            "新東名高速",
+            "名神高速",
+            "東北道",
+            "関越道",
+            "山陽道",
+            "国道1号",
+            "国道23号"
+          ]
+        },
+        "infrastructure": {
+          "type": "osm_overpass",
+          "radius_meters": 20000,
+          "fuel_reference": "OpenStreetMap 24h Fuel & SA/PA Rest Areas"
+        },
+        "news_recall": {
+          "type": "rss_keyword_filter",
+          "feeds": [
+            "https://www.mlit.go.jp/report/press/rss/press.xml"
+          ],
+          "keywords": [
+            "リコール",
+            "道路交通法",
+            "通行止め",
+            "大型車",
+            "タイヤ",
+            "高速道路",
+            "トラック"
+          ]
+        }
+      }
+    },
+    "JP-515-0000": {
+      "display_name": "三重県松阪市 (Matsusaka, Mie, Japan)",
+      "timezone": "Asia/Tokyo",
+      "language": "ja",
+      "units": {
+        "temp": "celsius",
+        "wind": "ms",
+        "currency": "JPY"
+      },
+      "coords": {
+        "lat": 34.5782,
+        "lon": 136.5274
+      },
+      "adapters": {
+        "weather": {
+          "type": "open_meteo",
+          "alert_rss": "https://www.data.jma.go.jp/developer/xml/feed/extra.xml"
+        },
+        "traffic": {
+          "type": "generic_rss",
+          "endpoint": "",
+          "fallback_url": "https://www.jartic.or.jp/",
+          "priority_roads": [
+            "伊勢自動車道",
+            "松阪IC",
+            "国道23号",
+            "国道42号",
+            "国道166号",
+            "南勢バイパス"
+          ]
+        },
+        "infrastructure": {
+          "type": "osm_overpass",
+          "radius_meters": 15000,
+          "fuel_reference": "OpenStreetMap 24h Fuel & 道の駅・PA"
+        },
+        "news_recall": {
+          "type": "rss_keyword_filter",
+          "feeds": [
+            "https://www.mlit.go.jp/report/press/rss/press.xml"
+          ],
+          "keywords": [
+            "三重",
+            "松阪",
+            "伊勢道",
+            "リコール",
+            "道路交通法",
+            "通行止め",
+            "大型車",
+            "タイヤ"
+          ]
+        }
+      }
+    },
+    "JP-460-0000": {
+      "display_name": "愛知県全域 (Aichi Prefecture, Japan)",
+      "timezone": "Asia/Tokyo",
+      "language": "ja",
+      "units": {
+        "temp": "celsius",
+        "wind": "ms",
+        "currency": "JPY"
+      },
+      "coords": {
+        "lat": 35.1802,
+        "lon": 136.9066
+      },
+      "adapters": {
+        "weather": {
+          "type": "open_meteo",
+          "alert_rss": "https://www.data.jma.go.jp/developer/xml/feed/extra.xml"
+        },
+        "traffic": {
+          "type": "generic_rss",
+          "endpoint": "",
+          "fallback_url": "https://www.jartic.or.jp/",
+          "priority_roads": [
+            "東名高速",
+            "新東名高速",
+            "伊勢湾岸自動車道",
+            "名古屋高速",
+            "名二環",
+            "国道23号",
+            "国道1号",
+            "国道19号"
+          ]
+        },
+        "infrastructure": {
+          "type": "osm_overpass",
+          "radius_meters": 20000,
+          "fuel_reference": "OpenStreetMap 24h Fuel & SA/PA Rest Areas"
+        },
+        "news_recall": {
+          "type": "rss_keyword_filter",
+          "feeds": [
+            "https://www.mlit.go.jp/report/press/rss/press.xml"
+          ],
+          "keywords": [
+            "愛知",
+            "名古屋",
+            "伊勢湾岸",
+            "東名",
+            "リコール",
+            "道路交通法",
+            "通行止め",
+            "大型車",
+            "タイヤ"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+services:
+  waha:
+    image: devlikeapro/waha:latest
+    platform: linux/amd64
+    container_name: waha
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - WHATSAPP_API_KEY=${WHATSAPP_API_KEY:-change-me-strong-secret}
+      - WAHA_DASHBOARD_ENABLED=true
+      - WAHA_DASHBOARD_USERNAME=${WAHA_DASHBOARD_USERNAME:-admin}
+      - WAHA_DASHBOARD_PASSWORD=${WAHA_DASHBOARD_PASSWORD:-change-me-dashboard-pass}
+    volumes:
+      - waha_sessions:/app/.sessions
+
+volumes:
+  waha_sessions:

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Local dry-run output & logs
+output/
+*.log
+
+# Environment secrets
+.env
+.env.*
+
+# IDE / OS
+.DS_Store
+.vscode/
+.idea/

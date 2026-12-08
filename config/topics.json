@@ -1,0 +1,24 @@
+{
+  "default_topic": "driver_news",
+  "topics": {
+    "driver_news": {
+      "display_name": "車で移動する人向け 情報チャンネル",
+      "description": "Traffic, weather/road hazards, 24h fuel/rest infrastructure, and vehicle recalls."
+    },
+    "tech_monetize": {
+      "display_name": "ネットで稼げる技術・仕様提案チャンネル",
+      "description": "Trending OSS/Show HN tools and actionable micro-SaaS / automation specs.",
+      "hn_api": "https://hn.algolia.com/api/v1/search?tags=show_hn&hitsPerPage=4",
+      "github_api": "https://api.github.com/search/repositories",
+      "rss_feeds": [
+        "https://zenn.dev/feed",
+        "https://dev.to/feed"
+      ]
+    },
+    "dinner_recipe": {
+      "display_name": "毎日の夕飯 レシピ提案チャンネル",
+      "description": "Daily dinner menu & quick prep suggestions tailored to local weather and weekday.",
+      "mealdb_api": "https://www.themealdb.com/api/json/v1/1/random.php"
+    }
+  }
+}

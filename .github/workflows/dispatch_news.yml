@@ -1,0 +1,47 @@
+name: ai-WhatsApp-Channel Dispatcher
+
+on:
+  repository_dispatch:
+    types: [run-driver-news]
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "Region code (e.g., AU-SA, JP-100-0000, JP-515-0000, JP-460-0000)"
+        required: true
+        default: "AU-SA"
+      topic:
+        description: "Channel topic / type (driver_news, tech_monetize, dinner_recipe)"
+        required: true
+        default: "driver_news"
+      channel_id:
+        description: "Optional override for WhatsApp Channel ID"
+        required: false
+        default: ""
+
+jobs:
+  dispatch-briefing:
+    runs-on: ubuntu-latest
+
+    env:
+      TARGET_REGION: ${{ github.event.client_payload.region || github.event.inputs.region || 'AU-SA' }}
+      TARGET_TOPIC: ${{ github.event.client_payload.topic || github.event.inputs.topic || 'driver_news' }}
+      WHATSAPP_CHANNEL_ID: ${{ github.event.client_payload.channel_id || github.event.inputs.channel_id || secrets.WHATSAPP_CHANNEL_ID }}
+      WHATSAPP_WEBHOOK_URL: ${{ secrets.WHATSAPP_WEBHOOK_URL }}
+      WHATSAPP_API_KEY: ${{ secrets.WHATSAPP_API_KEY }}
+      NSW_TRANSPORT_API_KEY: ${{ secrets.NSW_TRANSPORT_API_KEY }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run driver intelligence pipeline
+        run: python -m src.main
