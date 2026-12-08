@@ -4,7 +4,8 @@
     "AU-SA": {
       "display_name": "Adelaide (SA, Australia)",
       "timezone": "Australia/Adelaide",
-      "language": "ja",
+      "language": "en",
+      "hazards_only": true,
       "units": {
         "temp": "celsius",
         "wind": "kmh",

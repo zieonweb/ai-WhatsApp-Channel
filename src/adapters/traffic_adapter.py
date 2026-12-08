@@ -64,7 +64,7 @@ def _handle_au_sa_traffic(traffic_cfg: dict[str, Any]) -> dict[str, Any]:
     items: list[str] = []
     if "json" in content_type:
         payload = resp.json()
-        # Support CKAN package_search or GeoJSON features if endpoint returns either
+        # Support GeoJSON features if endpoint returns live incident features
         features = payload.get("features")
         if isinstance(features, list):
             for feat in features:
@@ -72,12 +72,6 @@ def _handle_au_sa_traffic(traffic_cfg: dict[str, Any]) -> dict[str, Any]:
                 title = props.get("title") or props.get("headline") or props.get("road") or props.get("description")
                 if title:
                     items.append(str(title).strip())
-        else:
-            results = payload.get("result", {}).get("results", [])
-            for pkg in results:
-                title = pkg.get("title")
-                if title:
-                    items.append(f"[SA Open Data] {str(title).strip()}")
     else:
         parsed = feedparser.parse(resp.content)
         for entry in parsed.entries:

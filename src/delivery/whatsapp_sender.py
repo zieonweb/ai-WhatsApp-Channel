@@ -25,6 +25,7 @@ def render_report(
     """Format the collected driver intelligence into a localized WhatsApp message."""
     lang = region_config.get("language", "en")
     t = templates.get(lang) or templates["en"]
+    hazards_only = bool(region_config.get("hazards_only", False))
 
     tz_name = region_config.get("timezone", "UTC")
     try:
@@ -62,17 +63,18 @@ def render_report(
         if weather_data.get("wind_risk"):
             lines.append(t["weather_hazard_wind"])
             has_hazard = True
-        if not has_hazard:
+        if not has_hazard and not hazards_only:
             lines.append(t["weather_hazard_clear"])
 
-        lines.append(t["weather_alerts_header"])
         alerts = weather_data.get("alerts", [])
         if alerts:
+            lines.append(t["weather_alerts_header"])
             for alert in alerts:
                 lines.append(f"• {alert}")
-        else:
+        elif not hazards_only:
+            lines.append(t["weather_alerts_header"])
             lines.append(t["weather_alerts_none"])
-    else:
+    elif not hazards_only:
         lines.append(t["weather_fallback"].format(error=weather_data.get("error", "Unknown error")))
 
     lines.extend(["", t["section_traffic"]])
@@ -88,18 +90,17 @@ def render_report(
         if items:
             for item in items:
                 lines.append(f"• {item}")
-        else:
+        elif not hazards_only:
             lines.append(t["traffic_no_incidents"])
-    else:
+    elif not hazards_only:
         lines.append(t["traffic_fallback"].format(reason=traffic_data.get("reason", "Unavailable")))
 
     if fallback_url:
         lines.append(t["traffic_map_link"].format(url=fallback_url))
 
-    lines.extend(["", t["section_infra"]])
-
     # 3. Infrastructure
     if infra_data.get("ok"):
+        lines.extend(["", t["section_infra"]])
         lines.append(
             t["infra_counts"].format(
                 radius_km=infra_data["radius_km"],
@@ -109,29 +110,32 @@ def render_report(
             )
         )
         lines.append(t["infra_fuel_ref"].format(fuel_reference=infra_data["fuel_reference"]))
-        lines.append(t["infra_nearest_header"])
         nearest = infra_data.get("nearest", [])
         if nearest:
+            lines.append(t["infra_nearest_header"])
             for fac in nearest:
                 lines.append(f"• {fac}")
-        else:
+        elif not hazards_only:
+            lines.append(t["infra_nearest_header"])
             lines.append(t["infra_none_named"])
-    else:
+    elif not hazards_only:
+        lines.extend(["", t["section_infra"]])
         lines.append(t["infra_fallback"].format(error=infra_data.get("error", "Unknown error")))
-
-    lines.extend(["", t["section_news"]])
 
     # 4. Vehicle Recalls & Road Law News
     if news_data.get("ok"):
         news_items = news_data.get("items", [])
         if news_items:
+            lines.extend(["", t["section_news"]])
             for item in news_items:
                 title = item.get("title", "")
                 link = item.get("link", "")
                 lines.append(f"• {title}" + (f"\n  {link}" if link else ""))
-        else:
+        elif not hazards_only:
+            lines.extend(["", t["section_news"]])
             lines.append(t["news_none"])
-    else:
+    elif not hazards_only:
+        lines.extend(["", t["section_news"]])
         lines.append(t["news_fallback"].format(error=news_data.get("error", "Unknown error")))
 
     lines.extend(["", t["footer"]])
